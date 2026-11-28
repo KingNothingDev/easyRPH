@@ -1,0 +1,8 @@
+{
+  "name": "Perancang RPH ASIE",
+  "description": "AI-assisted daily lesson plan (RPH) generator structured around the ASIE instructional design model for Malaysian KSSR and KSSM educators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
