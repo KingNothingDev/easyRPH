@@ -2,7 +2,7 @@ import express, { Request, Response } from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
-import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 
 dotenv.config();
@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = 3000;
-const MODEL_NAME = "gemini-4-hydrogen";
+const MODEL_NAME = "gemini-3.1-flash-lite";
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -120,7 +120,6 @@ async function startServer() {
         config: {
           systemInstruction:
             "You are an expert Malaysian Ministry of Education (KPM) instructional designer specializing in the ASIE Model (CIDS) and KSSR/KSSM DSKP curriculum standards. Produce clear, practical, classroom-ready outputs strictly in the requested language.",
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           responseMimeType: "application/json",
           responseSchema: {
             type: Type.OBJECT,
@@ -208,7 +207,6 @@ async function startServer() {
         contents: prompt,
         config: {
           systemInstruction: `You are CIDS ASIE AI Assistant helping Malaysian teachers write concise, practical RPH lesson plan activities. Strictly keep your response under ${charLimit} characters and strictly write in ${language}.`,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         },
       });
 
@@ -268,7 +266,6 @@ async function startServer() {
         config: {
           systemInstruction:
             "You are an expert Malaysian KPM educator specializing in Pentaksiran Bilik Darjah (PBD) and ASIE lesson evaluation.",
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
           responseMimeType: "application/json",
           responseSchema: {
             type: Type.OBJECT,
