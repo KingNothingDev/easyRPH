@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { FilePlus2, FolderOpen, Printer, Trash2 } from "lucide-react";
 import { Step1BasicRecord } from "./components/Step1BasicRecord";
 import { Step2LearningProfile } from "./components/Step2LearningProfile";
@@ -347,6 +348,7 @@ export default function App() {
           <Step4PrintPreview record={activeRecord} onBack={() => setStep(3)} />
         )}
       </main>
+      <Analytics />
     </div>
   );
 }
